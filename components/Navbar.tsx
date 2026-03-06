@@ -14,14 +14,17 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useTheme } from "next-themes"
+import { SidebarTrigger, useSidebar } from "./ui/sidebar";
 
 export default function Navbar() {
     const { theme, setTheme } = useTheme()
+    const {toggleSidebar} = useSidebar()
 
   return (
     <nav className="flex p-4 items-center justify-between">
       {/* coté gauche */}
-      collapseButton
+      <SidebarTrigger/>
+      {/* <Button variant="outline" onClick={toggleSidebar}>Custom Button</Button> */}
 
       {/* coté droit */}
         <div className="flex items-center gap-4">
@@ -52,10 +55,11 @@ export default function Navbar() {
             {/* bouton utilisateur */}
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Avatar>
+                    {/* <Avatar>
                         <AvatarImage src="https://avatars.githubusercontent.com/u/1486366" />
                         <AvatarFallback>CN</AvatarFallback>
-                    </Avatar>
+                    </Avatar> */}
+                    <img src="/p_20-4.jpg" alt="logo" width={30} height={30} className="rounded-full" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent sideOffset={10}>
                     <DropdownMenuGroup>
