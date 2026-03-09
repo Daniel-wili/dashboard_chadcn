@@ -1,14 +1,18 @@
-import { Calendar, ChevronUp, Home, Inbox, Plus, Projector, Search, Settings, User2 } from "lucide-react"
+import { Calendar, ChevronDown, ChevronUp, Home, Inbox, Plus, Projector, Search, Settings, User2 } from "lucide-react"
 import { 
     Sidebar, SidebarContent, SidebarFooter, SidebarGroup, 
     SidebarGroupAction, 
     SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, 
+    SidebarMenuBadge, 
     SidebarMenuButton, SidebarMenuItem, 
+    SidebarMenuSub, 
+    SidebarMenuSubButton, 
+    SidebarMenuSubItem, 
     SidebarSeparator
 } from "./ui/sidebar"
 import Link from "next/link";
-// import Image from "next/image";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
 
 const items =[
     {
@@ -68,6 +72,9 @@ export default function AppSidebar() {
                                         <span>{item.title}</span>
                                     </Link>
                                 </SidebarMenuButton>
+                                {item.title === "Inbox" && (
+                                    <SidebarMenuBadge>24</SidebarMenuBadge>
+                                )}
                             </SidebarMenuItem>
                         ))}
                     </SidebarMenu>
@@ -101,8 +108,40 @@ export default function AppSidebar() {
             </SidebarGroup>
 
             <SidebarSeparator/>
+            <Collapsible defaultOpen className="group/collapsible">
+                <SidebarGroup>
+                    <SidebarGroupLabel asChild>
+                        <CollapsibleTrigger>
+                            Collapsible Group
+                            <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-100" />
+                        </CollapsibleTrigger>
+                    </SidebarGroupLabel>
+                    <CollapsibleContent>
+                        <SidebarGroupContent>
+                            <SidebarMenu>
+                                <SidebarMenuItem>
+                                    <SidebarMenuButton asChild>
+                                        <Link href="/">
+                                            <Projector/> See All Project
+                                        </Link>
+                                    </SidebarMenuButton>
+                                </SidebarMenuItem>
+                                <SidebarMenuItem>
+                                    <SidebarMenuButton asChild>
+                                        <Link href="/">
+                                            <Plus/> Add Project
+                                        </Link>
+                                    </SidebarMenuButton>
+                                </SidebarMenuItem>
+                            </SidebarMenu>
+                        </SidebarGroupContent>
+                    </CollapsibleContent>
+                </SidebarGroup>
+            </Collapsible>
+
+            <SidebarSeparator/>
             <SidebarGroup>
-                <SidebarGroupLabel>Collapseble</SidebarGroupLabel>
+                <SidebarGroupLabel>Nested Items</SidebarGroupLabel>
                 <SidebarGroupContent>
                     <SidebarMenu>
                         <SidebarMenuItem>
@@ -112,17 +151,27 @@ export default function AppSidebar() {
                                 </Link>
                             </SidebarMenuButton>
                         </SidebarMenuItem>
-                        <SidebarMenuItem>
-                            <SidebarMenuButton asChild>
-                                <Link href="/">
-                                    <Plus/> Add Project
-                                </Link>
-                            </SidebarMenuButton>
-                        </SidebarMenuItem>
+                        <SidebarMenuSub>
+                            <SidebarMenuSubItem>
+                                <SidebarMenuSubButton asChild>
+                                    <Link href="/#">
+                                        <Plus/>
+                                        Add Project
+                                    </Link>
+                                </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                            <SidebarMenuSubItem>
+                                <SidebarMenuSubButton asChild>
+                                    <Link href="/#">
+                                        <Plus/>
+                                        Add Company
+                                    </Link>
+                                </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                        </SidebarMenuSub>
                     </SidebarMenu>
                 </SidebarGroupContent>
             </SidebarGroup>
-
         </SidebarContent>
 
         <SidebarFooter>
