@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
+import { Avatar, AvatarImage } from "./ui/avatar";
 
 const items =[
     {
@@ -50,7 +51,9 @@ export default function AppSidebar() {
                 <SidebarMenuItem>
                     <SidebarMenuButton asChild>
                         <Link href="/">
-                            <img src="/p_20-4.jpg" alt="logo" width={20} height={20} className="rounded-full" />
+                            <Avatar className="size-7 rounded-full">
+                                <AvatarImage src="/p_20-4.jpg"/>
+                            </Avatar>
                             <span>Daniel dev</span>
                         </Link>
                     </SidebarMenuButton>

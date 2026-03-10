@@ -21,7 +21,7 @@ export default function Navbar() {
     const {toggleSidebar} = useSidebar()
 
   return (
-    <nav className="flex p-4 items-center justify-between">
+    <nav className="flex p-4 items-center justify-between sticky top-0 bg-background z-10">
       {/* coté gauche */}
       <SidebarTrigger/>
       {/* <Button variant="outline" onClick={toggleSidebar}>Custom Button</Button> */}
@@ -55,7 +55,10 @@ export default function Navbar() {
             {/* bouton utilisateur */}
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <img src="/p_20-4.jpg" alt="logo" width={30} height={30} className="rounded-full" />
+                    <Avatar className="size-10 rounded-full">
+                        <AvatarImage src="/p_20-4.jpg"/>
+                        <AvatarFallback>DD</AvatarFallback>
+                    </Avatar>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent sideOffset={10}>
                     <DropdownMenuGroup>
