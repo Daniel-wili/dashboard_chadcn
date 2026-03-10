@@ -55,10 +55,6 @@ export default function Navbar() {
             {/* bouton utilisateur */}
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    {/* <Avatar>
-                        <AvatarImage src="https://avatars.githubusercontent.com/u/1486366" />
-                        <AvatarFallback>CN</AvatarFallback>
-                    </Avatar> */}
                     <img src="/p_20-4.jpg" alt="logo" width={30} height={30} className="rounded-full" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent sideOffset={10}>
